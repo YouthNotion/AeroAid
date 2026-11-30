@@ -10,6 +10,16 @@ const supabase = useSupabaseClient();
 const user = useSupabaseUser();
 const toast = useToast();
 const redirectInfo = useSupabaseCookieRedirect();
+const route = useRoute();
+
+// Where the user was heading before OnboardingGuard sent them here.
+// Only same-site paths ("/x", not "//evil.com") are followed.
+function nextPath() {
+  const n = route.query.next;
+  return typeof n === "string" && /^\/(?!\/)/.test(n) && n !== "/welcome"
+    ? n
+    : "";
+}
 const { data: profile, refresh } = await useMyProfile();
 
 const meta = computed(
@@ -27,7 +37,9 @@ const form = reactive({
 
 // Prefill once from the profile, falling back to what Google shared.
 watch(
-  () => profile.value?.id ?? user.value?.sub,
+  // Re-run whenever the profile (re)loads; the id equals the user's id, so
+  // keying on it alone would miss a profile that arrives after mount.
+  () => [profile.value, user.value?.sub],
   () => {
     const p = profile.value;
     Object.assign(form, {
@@ -68,8 +80,7 @@ async function save() {
   saving.value = true;
   const d = parsed.data;
   // Upsert: works whether or not the sign-up trigger already created the row.
-  const { error } = await supabase.from("profiles").upsert({
-    id: user.value.sub,
+  const fields = {
     full_name: d.fullName,
     contact: d.phone,
     blood_group: d.bloodGroup,
@@ -82,7 +93,11 @@ async function save() {
       text(meta.value.picture) ||
       null,
     updated_at: new Date().toISOString(),
-  });
+  };
+  // Update the row the sign-up trigger created; insert only if it's missing.
+  const { error } = profile.value
+    ? await supabase.from("profiles").update(fields).eq("id", user.value.sub)
+    : await supabase.from("profiles").insert({ id: user.value.sub, ...fields });
   saving.value = false;
   if (error) {
     toast.error(`Couldn't save: ${error.message}`);
@@ -90,7 +105,9 @@ async function save() {
   }
   await refresh();
   toast.success("You're all set. Welcome to AeroAid!");
-  await navigateTo(redirectInfo.pluck() || "/search", { replace: true });
+  await navigateTo(nextPath() || redirectInfo.pluck() || "/search", {
+    replace: true,
+  });
 }
 </script>
 

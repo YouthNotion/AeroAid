@@ -18,11 +18,16 @@ const EXEMPT = [
   "/reset-password",
   "/update-password",
   "/account",
+  "/profile",
 ];
 
+// Only profiles that have never been saved (fresh sign-ups, typically via
+// Google). Someone who saved their profile and later cleared a field isn't
+// trapped here; /profile still lets them edit freely.
 const incomplete = computed(() => {
   const p = profile.value;
-  return !p || !p.contact || !p.blood_group || !p.date_of_birth;
+  if (!p) return true;
+  return !p.updated_at && (!p.contact || !p.blood_group || !p.date_of_birth);
 });
 
 watch(
@@ -30,7 +35,11 @@ watch(
   () => {
     if (!user.value || status.value !== "success") return;
     if (incomplete.value && !EXEMPT.includes(route.path)) {
-      navigateTo("/welcome", { replace: true });
+      // Remember where they were going, so /welcome can continue there.
+      navigateTo(
+        { path: "/welcome", query: { next: route.fullPath } },
+        { replace: true },
+      );
     }
   },
   { immediate: true },

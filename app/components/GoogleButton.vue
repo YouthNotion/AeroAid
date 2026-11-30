@@ -11,6 +11,14 @@ const supabase = useSupabaseClient();
 const toast = useToast();
 const busy = ref(false);
 
+// Coming back from Google with the Back button can restore this page from the
+// browser's back/forward cache with the button still "busy"; reset it.
+function onPageShow(e: PageTransitionEvent) {
+  if (e.persisted) busy.value = false;
+}
+onMounted(() => window.addEventListener("pageshow", onPageShow));
+onBeforeUnmount(() => window.removeEventListener("pageshow", onPageShow));
+
 async function signIn() {
   busy.value = true;
   const { error } = await supabase.auth.signInWithOAuth({
