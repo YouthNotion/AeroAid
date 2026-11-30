@@ -88,6 +88,14 @@ async function submit() {
     title="Become a donor"
     subtitle="Join the aviation community's blood donor network."
   >
+    <GoogleButton label="Sign up with Google" />
+    <div
+      class="my-5 flex items-center gap-3 text-xs tracking-widest text-subtle uppercase"
+    >
+      <span class="h-px flex-1 bg-line" />or sign up with email<span
+        class="h-px flex-1 bg-line"
+      />
+    </div>
     <form class="space-y-4" novalidate @submit.prevent="submit">
       <div class="grid gap-4 lg:grid-cols-2 lg:gap-3">
         <label class="block">

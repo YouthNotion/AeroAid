@@ -14,6 +14,7 @@ const needsProfile = computed(
 
 <template>
   <div class="flex min-h-dvh flex-col">
+    <OnboardingGuard />
     <AppNavbar />
     <NuxtLink
       v-if="needsProfile"
