@@ -4,7 +4,7 @@ defineProps<{ title: string; subtitle?: string }>();
 
 <template>
   <div
-    class="mx-auto w-full max-w-sm py-8 lg:grid lg:h-[700px] lg:max-w-5xl lg:grid-cols-2 lg:gap-0 lg:py-0"
+    class="mx-auto w-full max-w-sm py-8 lg:grid lg:h-[780px] lg:max-w-5xl lg:grid-cols-2 lg:gap-0 lg:py-0"
   >
     <!--
       Mobile: single centered column.

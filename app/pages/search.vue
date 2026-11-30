@@ -57,6 +57,8 @@ const {
       .select(
         "id, full_name, blood_group, area_name, avatar_url, is_available, organization, updated_at",
       )
+      // Hide profiles that haven't finished setup (e.g. fresh Google sign-ups).
+      .not("blood_group", "is", null)
       .order("is_available", { ascending: false })
       .order("full_name");
     if (bloodGroup.value)

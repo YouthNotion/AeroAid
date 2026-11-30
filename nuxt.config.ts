@@ -24,6 +24,7 @@ export default defineNuxtConfig({
         "/invitations",
         "/history",
         "/account",
+        "/welcome",
       ],
       saveRedirectToCookie: true,
     },

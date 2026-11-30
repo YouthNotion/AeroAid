@@ -49,6 +49,14 @@ async function submit() {
     title="Welcome back"
     subtitle="Log in to find donors and manage requests."
   >
+    <GoogleButton label="Log in with Google" />
+    <div
+      class="my-5 flex items-center gap-3 text-xs tracking-widest text-subtle uppercase"
+    >
+      <span class="h-px flex-1 bg-line" />or log in with email<span
+        class="h-px flex-1 bg-line"
+      />
+    </div>
     <form class="space-y-4" @submit.prevent="submit">
       <label class="block">
         <span class="label-caps">Email</span>
