@@ -23,11 +23,6 @@ const emit = defineEmits<{ request: [PublicDonor] }>();
     class="card relative flex items-center gap-4 p-4 transition lg:flex-col lg:items-stretch lg:gap-0 lg:p-0 lg:hover:border-line-strong"
   >
     <!-- Mobile: compact row. Desktop: vertical profile tile. -->
-    <BloodBadge
-      :group="donor.blood_group"
-      class="absolute top-3 right-3 hidden lg:inline-flex"
-    />
-
     <NuxtLink
       :to="`/profile/${donor.id}`"
       class="shrink-0 lg:flex lg:justify-center lg:bg-gradient-to-b lg:from-surface-2 lg:to-surface lg:pt-7 lg:pb-3"
@@ -79,7 +74,7 @@ const emit = defineEmits<{ request: [PublicDonor] }>();
     <div
       class="flex flex-col items-end gap-2 lg:mt-4 lg:border-t lg:border-line lg:p-3"
     >
-      <BloodBadge :group="donor.blood_group" class="lg:hidden" />
+      <BloodBadge :group="donor.blood_group" />
       <button
         v-if="canRequest"
         class="btn-primary px-3 py-1.5 text-xs lg:w-full lg:py-2 lg:text-sm"
